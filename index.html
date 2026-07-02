@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TZStudio — Futuristic Premium Agency</title>
+
+<!-- CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script s1 AZrc="https://unpkg.com/scrollreveal"></script>
+
+<style>
+:root{
+ --bg:#0a0a12;
+ --p:#7c5cff;
+ --b:#3f8cff;
+ --t:#e5e7eb;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui}
+body{background:var(--bg);color:var(--t);overflow-x:hidden}
+
+/* ==== FX ==== */
+#fx-bg,#particle3d{position:fixed;inset:0;z-index:-5}
+#fx-bg{
+ background:radia
+ l-gradient(800px circle at var(--x,50%) var(--y,50%),
+ rgba(124,92,255,.18),transparent 40%);
+}
+
+/* ==== NAV ==== */
+nav{
+ position:fixed;top:0;width:100%;
+ padding:18px 8%;display:flex;justify-content:space-between;
+ backdrop-filter:blur(18px);z-index:9
+}
+nav a{color:#fff;text-decoration:none;margin-left:22px;font-weight:600}
+
+/* ==== HERO ==== */
+.hero{
+ min-height:100vh;display:grid;place-content:center;
+ text-align:center;padding:0 8%;
+}
+.hero h1{
+ font-size:clamp(38px,6vw,68px);
+ background:linear-gradient(90deg,var(--p),var(--b));
+ -webkit-background-clip:text;color:transparent;
+ text-shadow:0 0 60px #7c5cff55;
+}
+.hero p{max-width:640px;margin:22px auto;opacity:.85}
+.btn{
+ display:inline-block;padding:16px 36px;border-radius:999px;
+ background:linear-gradient(135deg,var(--p),var(--b));
+ color:#fff;font-weight:700;text-decoration:none;
+ transition:.3s
+}
+.btn:hover{transform:scale(1.06);box-shadow:0 0 60px #7c5cffaa}
+
+/* ==== SECTION ==== */
+section{padding:110px 8%}
+h2{text-align:center;font-size:36px;margin-bottom:50px}
+
+/* ==== SERVICES ==== */
+.services{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:28px
+}
+.card{
+ background:#ffffff08;border:1px solid #ffffff12;
+ padding:32px;border-radius:26px;
+ transition:.4s
+}
+.card:hover{transform:translateY(-12px);box-shadow:0 0 50px #7c5cff66}
+
+/* ==== CONSULT ==== */
+.consult{
+ display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center
+}
+.consult img{
+ width:100%;border-radius:30px;
+ box-shadow:0 0 80px #3f8cff55
+}
+@media(max-width:768px){.consult{grid-template-columns:1fr}}
+
+/* ==== PORTFOLIO ==== */
+.slider{display:flex;gap:20px;overflow-x:auto;padding:20px}
+.slider img{
+ height:220px;border-radius:22px;cursor:pointer;
+ transition:.4s
+}
+.slider img:hover{transform:scale(1.08)}
+#modal{
+ position:fixed;inset:0;background:#000c;
+ display:none;place-items:center;z-index:99
+}
+#modal img{max-width:90%;border-radius:30px}
+
+/* ==== FORM ==== */
+form{max-width:420px;margin:auto;display:grid;gap:14px}
+input,textarea{
+ padding:14px;border-radius:14px;border:none;
+ background:#ffffff12;color:#fff
+}
+
+/* ==== RIPPLE ==== */
+.ripple{
+ position:fixed;width:20px;height:20px;border-radius:50%;
+ background:rgba(124,92,255,.35);
+ transform:translate(-50%,-50%);
+ pointer-events:none;animation:ripple .8s forwards
+}
+@keyframes ripple{
+ from{transform:translate(-50%,-50%) scale(0);opacity:1}
+ to{transform:translate(-50%,-50%) scale(14);opacity:0}
+}
+
+footer{text-align:center;padding:40px;opacity:.6}
+</style>
+</head>
+
+<body>
+<canvas id="particle3d"></canvas>
+<div id="fx-bg"></div>
+
+<nav>
+ <strong>TZStudio</strong>
+ <div>
+    <a href="#about">About</a>
+<a href="#pricing">Pricing</a>
+
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <h1>Brand Mahal<br>Tanpa Ribet</h1>
+ <p>Agency futuristik untuk UMKM & kreator yang ingin terlihat profesional & siap scale.</p>
+ <a class="btn" href="https://wa.me/6285830728961?text=Halo%20TZStudio,%20saya%20tertarik%20dan%20ingin%20diskon%20UMKM">Konsultasi Gratis</a>
+</section>
+
+<section id="about">
+  <h2>Tentang TZStudio</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Siapa Kami</h3>
+      <p>
+        TZStudio adalah creative futuristic branding agency yang membantu UMKM,
+        kreator, dan bisnis digital tampil profesional, modern, dan siap scale.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Fokus Kami</h3>
+      <p>
+        Branding visual, website futuristik, konten viral, dan sistem digital
+        yang efisien — bukan sekadar estetika, tapi strategi.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Value Utama</h3>
+      <p>
+        Clean Design • Modern System • Fast Execution • Scalable Growth
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section id="services">
+<h2>Layanan</h2>
+<div class="services">
+ <div class="card">Branding & Identity Premium</div>
+ <div class="card">Website & Landing Page Futuristik</div>
+ <div class="card">Edit & Konsep Konten Viral</div>
+ <div class="card">Digital Strategy & Automation</div>
+</div>
+</section>
+
+<section id="pricing">
+  <h2>Paket Layanan</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Basic</h3>
+      <p>Cocok untuk UMKM & personal brand yang ingin tampil profesional.</p>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <p>Branding lebih kuat, sistem rapi, dan konten yang siap scale.</p>
+    </div>
+    <div class="card">
+      <h3>Elite</h3>
+      <p>Full branding, konten, website, dan strategi digital terintegrasi.</p>
+    </div>
+    <div class="card">
+      <h3>Custom</h3>
+      <p>
+        Butuh solusi khusus? Konsultasikan kebutuhan bisnis Anda langsung.
+      </p>
+      <a class="btn" href="https://wa.me/6285830728961">Konsultasi</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:30px;opacity:.8">
+    Mau dapat <strong>diskon untuk UMKM baru?</strong> Buruan order sebelum kuota penuh.
+  </p>
+</section>
+
+
+<section>
+<h2>Konsultasi</h2>
+<div class="consult">
+ <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c">
+ <div>
+  <h3>Strategi Nyata, Bukan Janji</h3>
+  <p>Analisis brand, market, dan growth plan langsung dari praktisi.</p>
+  <a class="btn" href="https://wa.me/6285830728961">Mulai Sekarang</a>
+ </div>
+</div>
+</section>
+
+<section id="portfolio">
+  <h2>Portfolio</h2>
+
+  <!-- Filter -->
+  <div style="text-align:center;margin-bottom:30px">
+    <button class="btn" onclick="filterPort('all')">All</button>
+    <button class="btn" onclick="filterPort('web')">Website</button>
+    <button class="btn" onclick="filterPort('brand')">Branding</button>
+    <button class="btn" onclick="filterPort('content')">Konten</button>
+  </div>
+
+  <!-- Grid -->
+  <div class="services portfolio-grid">
+
+    <div class="card port web" onclick="openModal(this.querySelector('img').src)">
+      <img src="https://picsum.photos/600/400?web1" />
+      <h3>Website Futuristik</h3>
+      <p>Landing page modern untuk UMKM digital</p>
+    </div>
+
+    <div class="card port brand" onclick="openModal(this.querySelector('img').src)">
+      <img src="https://picsum.photos/600/400?brand1" />
+      <h3>Brand Identity</h3>
+      <p>Visual identity clean & premium</p>
+    </div>
+
+    <div class="card port content" onclick="openModal(this.querySelector('img').src)">
+      <img src="https://picsum.photos/600/400?content1" />
+      <h3>Konten Viral</h3>
+      <p>Editing & konsep konten perform tinggi</p>
+    </div>
+
+    <div class="card port web" onclick="openModal(this.querySelector('img').src)">
+      <img src="https://picsum.photos/600/400?web2" />
+      <h3>Company Profile</h3>
+      <p>Website profesional siap scale</p>
+    </div>
+
+  </div>
+
+  <p style="text-align:center;margin-top:40px;opacity:.8">
+    Ingin bisnis Anda tampil di sini?
+  </p>
+
+  <div style="text-align:center;margin-top:16px">
+    <a class="btn" href="https://wa.me/6285830728961">Ajukan Proyek</a>
+  </div>
+</section>
+
+
+<div id="modal" onclick="this.style.display='none'">
+ <img id="modalImg">
+</div>
+
+<section id="contact">
+<h2>Hubungi Kami</h2>
+<form onsubmit="sendWA(event)">
+ <input id="nama" placeholder="Nama" required>
+ <input id="brand" placeholder="Brand / Bisnis">
+ <textarea id="pesan" placeholder="Kebutuhan Anda"></textarea>
+ <button class="btn">Kirim ke WhatsApp</button>
+</form>
+</section>
+
+<footer>
+  <strong>TZStudio</strong><br>
+  Futuristic Creative Branding & Digital System<br><br>
+  Instagram: <a href="https://instagram.com/tz_studio.id" style="color:#7c5cff">@tz_studio.id</a><br>
+  WhatsApp: 0858-3072-8961
+</footer>
+
+
+<script>
+/* Background follow */
+addEventListener("pointermove",e=>{
+ document.documentElement.style.setProperty("--x",e.clientX+"px");
+ document.documentElement.style.setProperty("--y",e.clientY+"px");
+});
+
+/* Ripple */
+addEventListener("pointerdown",e=>{
+ const r=document.createElement("div");
+ r.className="ripple";
+ r.style.left=e.clientX+"px";
+ r.style.top=e.clientY+"px";
+ document.body.appendChild(r);
+ setTimeout(()=>r.remove(),800);
+});
+
+/* THREE PARTICLE */
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1000);
+const renderer=new THREE.WebGLRenderer({canvas:particle3d,alpha:true});
+renderer.setSize(innerWidth,innerHeight);
+cam.position.z=5;
+const geo=new THREE.BufferGeometry();
+const c=1000,p=new Float32Array(c*3);
+for(let i=0;i<c*3;i++)p[i]=(Math.random()-.5)*12;
+geo.setAttribute("position",new THREE.BufferAttribute(p,3));
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0x7c5cff,size:.025}));
+scene.add(pts);
+(function anim(){
+ requestAnimationFrame(anim);
+ pts.rotation.y+=.0007;
+ pts.rotation.x+=.0003;
+ renderer.render(scene,cam);
+})();
+
+/* Scroll reveal */
+ScrollReveal().reveal("section",{distance:"90px",duration:1200,origin:"bottom"});
+
+/* Modal */
+function openModal(src){
+ modal.style.display="grid";
+ modalImg.src=src;
+}
+
+/* WA FORM */
+function sendWA(e){
+ e.preventDefault();
+ const t=`[LEAD WEBSITE]%0ANama: ${nama.value}%0ABrand: ${brand.value}%0AKebutuhan: ${pesan.value}`;
+ open("https://wa.me/6285830728961?text="+t,"_blank");
+}
+</script>
+</body>
+</html>
+<style>
+    .portfolio-grid img{
+ width:100%;
+ border-radius:18px;
+ margin-bottom:14px;
+}
+.portfolio-grid .card{
+ cursor:pointer;
+}
+
+</style>
+<script>
+function filterPort(cat){
+ document.querySelectorAll(".port").forEach(p=>{
+  p.style.display = (cat==="all" || p.classList.contains(cat))
+   ? "block" : "none";
+ });
+}
+</script>
